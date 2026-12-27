@@ -1,0 +1,8 @@
+deer-ai-sql-1
+Copyright 2026 DeerHQ
+
+Questo modello deriva da Gemma 4 E2B-it di Google, distribuito con la
+licenza Apache 2.0. I pesi sono stati modificati: adattamento LoRA su
+esempi di Deer Client, unito ai pesi e quantizzato in GGUF Q4_K_M.
+
+Gemma is a trademark of Google LLC.
