@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="t d"><title id="t">A request and the SQL that deer-ai-sql-1 answered</title><desc id="d">Given the tables customers and orders, the request “Top 5 customers by total amount of paid orders” becomes a query that joins the two tables, keeps the paid orders, sums them and returns the first five.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;white-space:pre}</style>
+<rect x="1" y="1" width="1198" height="518" rx="16" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M1 17A16 16 0 0 1 17 1H420V519H17A16 16 0 0 1 1 503Z" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="36" y="52" font-size="17" font-weight="600" style="fill:#59636e">Your tables</text>
+<text class="m" xml:space="preserve" x="36" y="94" font-size="16.5"><tspan fill="#0550ae">TABLE</tspan> customers (</text>
+<text class="m" xml:space="preserve" x="36" y="124" font-size="16.5">  id <tspan fill="#0550ae">INTEGER</tspan>,</text>
+<text class="m" xml:space="preserve" x="36" y="154" font-size="16.5">  name <tspan fill="#0550ae">TEXT</tspan>,</text>
+<text class="m" xml:space="preserve" x="36" y="184" font-size="16.5">  city <tspan fill="#0550ae">TEXT</tspan></text>
+<text class="m" xml:space="preserve" x="36" y="214" font-size="16.5">)</text>
+<text class="m" xml:space="preserve" x="36" y="244" font-size="16.5"><tspan fill="#0550ae">TABLE</tspan> orders (</text>
+<text class="m" xml:space="preserve" x="36" y="274" font-size="16.5">  id <tspan fill="#0550ae">INTEGER</tspan>,</text>
+<text class="m" xml:space="preserve" x="36" y="304" font-size="16.5">  customer_id <tspan fill="#0550ae">INTEGER</tspan>,</text>
+<text class="m" xml:space="preserve" x="36" y="334" font-size="16.5">  order_date <tspan fill="#0550ae">DATE</tspan>,</text>
+<text class="m" xml:space="preserve" x="36" y="364" font-size="16.5"><tspan fill="#59636e" font-style="italic">  -- &#x27;paid&#x27;, &#x27;cancelled&#x27; or &#x27;pending&#x27;</tspan></text>
+<text class="m" xml:space="preserve" x="36" y="394" font-size="16.5">  status <tspan fill="#0550ae">TEXT</tspan>,</text>
+<text class="m" xml:space="preserve" x="36" y="424" font-size="16.5">  amount <tspan fill="#0550ae">NUMERIC</tspan>(10,2)</text>
+<text class="m" xml:space="preserve" x="36" y="454" font-size="16.5">)</text>
+<g><text x="460" y="52" font-size="17" font-weight="600" style="fill:#59636e">You ask</text><rect x="460" y="70" width="700" height="62" rx="12" fill="#fff1e8"/><text x="484" y="109" font-size="22" font-weight="500">Top 5 customers by total amount of paid orders</text></g>
+<g><text x="460" y="178" font-size="17" font-weight="600" style="fill:#59636e">deer-ai-sql-1 answers</text><rect x="460" y="196" width="700" height="252" rx="12" fill="#f6f8fa" stroke="#d1d9e0"/><rect x="460" y="208" width="4" height="228" rx="2" fill="#e85d0c"/></g>
+<text class="m" xml:space="preserve" x="488" y="232" font-size="19"><tspan fill="#0550ae">SELECT</tspan> c.id, c.name, <tspan fill="#8250df">SUM</tspan>(o.amount) <tspan fill="#0550ae">AS</tspan> total</text>
+<text class="m" xml:space="preserve" x="488" y="264" font-size="19"><tspan fill="#0550ae">FROM</tspan> orders o</text>
+<text class="m" xml:space="preserve" x="488" y="296" font-size="19"><tspan fill="#0550ae">JOIN</tspan> customers c <tspan fill="#0550ae">ON</tspan> c.id = o.customer_id</text>
+<text class="m" xml:space="preserve" x="488" y="328" font-size="19"><tspan fill="#0550ae">WHERE</tspan> o.status = <tspan fill="#0a3069">&#x27;paid&#x27;</tspan></text>
+<text class="m" xml:space="preserve" x="488" y="360" font-size="19"><tspan fill="#0550ae">GROUP</tspan> <tspan fill="#0550ae">BY</tspan> c.id, c.name</text>
+<text class="m" xml:space="preserve" x="488" y="392" font-size="19"><tspan fill="#0550ae">ORDER</tspan> <tspan fill="#0550ae">BY</tspan> total <tspan fill="#0550ae">DESC</tspan>, c.id</text>
+<text class="m" xml:space="preserve" x="488" y="424" font-size="19"><tspan fill="#0550ae">LIMIT</tspan> 5;</text>
+<text style="fill:#59636e" x="460" y="486" font-size="17">Nothing is executed: you read the query and decide.</text></svg>
